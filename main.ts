@@ -1,3 +1,6 @@
+// The Astronomer's Last Night — entrypoint written for this escape-room entry.
+// It hands the static game in game/ plus its screenshots to the grader and
+// writes the dossier the judge reads, using the vendored make.fun library.
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
