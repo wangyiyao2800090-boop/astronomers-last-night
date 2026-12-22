@@ -21,14 +21,17 @@ door itself. A clue hides in plain sight on the wall — the Celestia star chart
   on the safe keypad.
 - Puzzle chain: curled rug corner → brass key → locked desk drawer → torn note →
   count the gold stars in each ring of the wall chart (outermost first) → four-digit
-  safe code → iron key → door. Extras to poke: telescope, lamp, bookshelf, clock,
-  and Miso the cat. Progressive hints, a timer, generated WebAudio sounds, and a
-  win screen with your escape time.
+  safe code → iron key → door.
+- Secrets: a **magnifying glass** hidden in the bookshelf reveals ring numerals on
+  the chart; dimming the **lamp** makes phosphorescent writing bloom on the wall.
+  Extras to poke: telescope (moon close-up, shooting stars), clock, and Miso the
+  cat (breathing, tail flicks, purrs). Progressive hints, a timer, generated
+  WebAudio sounds, and a win screen with a 1–3 star rating by time and hints.
 
 ## Run it
 
 Static files, no build step, no network requests — everything (art, sounds) is
-generated in the one file `game/index.html` (SVG scene + CSS + JS, ~44 KB).
+generated in the one file `game/index.html` (SVG scene + CSS + JS, ~49 KB).
 
 ```sh
 node serve.ts          # then open http://localhost:8080

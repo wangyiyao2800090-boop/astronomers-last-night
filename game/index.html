@@ -22,6 +22,21 @@
   .flick{animation:flick 2.2s ease-in-out infinite}
   @keyframes flick{0%,100%{opacity:.92}42%{opacity:1}58%{opacity:.85}74%{opacity:.97}}
   .dust{animation:drift 11s linear infinite}
+  .shoot{animation:shoot 7s ease-in-out infinite;opacity:0}
+  @keyframes shoot{0%,72%{transform:translate(0,0);opacity:0}76%{opacity:.95}88%,100%{transform:translate(-150px,86px);opacity:0}}
+  .breathe{animation:breathe 4.6s ease-in-out infinite;transform-origin:770px 648px}
+  @keyframes breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.015,1.05)}}
+  .tail{animation:tail 5.2s ease-in-out infinite;transform-origin:818px 650px}
+  @keyframes tail{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-7deg)}}
+  .goldpulse{animation:goldpulse 1.8s ease-in-out infinite}
+  @keyframes goldpulse{0%,100%{opacity:.35}50%{opacity:1}}
+  #hiddenWriting{transition:opacity 1.1s}
+  .card{box-shadow:0 30px 80px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 60px rgba(242,212,146,.06)}
+  #intro .card,#win .card{border:1px solid rgba(242,212,146,.75);outline:1px solid rgba(242,212,146,.25);outline-offset:6px}
+  .slot{box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 18px rgba(0,0,0,.45)}
+  #msg{box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 22px rgba(0,0,0,.45)}
+  .stars3{font-size:34px;letter-spacing:.28em;color:#ffd977;text-shadow:0 0 18px rgba(255,200,80,.65);margin-top:10px}
+  .stars3 .dim{color:#4a5878;text-shadow:none}
   @keyframes drift{from{transform:translateY(0)}to{transform:translateY(-46px)}}
   /* ---------- HUD ---------- */
   #hud{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;padding:16px 20px;pointer-events:none;z-index:5}
@@ -162,7 +177,9 @@
   <path d="M96 452V196a118 118 0 0 1 236 0v256z" fill="#101a2e"/>
   <path d="M108 444V200a106 106 0 0 1 212 0v244z" fill="url(#night)"/>
   <g id="winStars"></g>
+  <circle cx="252" cy="168" r="112" fill="url(#moonGlow)" opacity=".75"/>
   <circle cx="252" cy="168" r="86" fill="url(#moonGlow)"/>
+  <g class="shoot"><path d="M312 118l-52 30" stroke="#eaf2ff" stroke-width="2.6" stroke-linecap="round"/><circle cx="314" cy="117" r="3.4" fill="#fff"/></g>
   <circle cx="252" cy="168" r="40" fill="#f7ead0"/>
   <circle cx="238" cy="156" r="8" fill="#e3d2ae"/><circle cx="264" cy="184" r="6" fill="#e3d2ae"/><circle cx="252" cy="142" r="4.5" fill="#e8d8b4"/>
   <path d="M108 408q60-26 106-6t106 2v40H108z" fill="#0d1c38"/>
@@ -193,6 +210,11 @@
   <g id="wallChartStars"></g>
   <circle cx="537" cy="196" r="5" fill="#ffd977"/>
   <text x="537" y="316" text-anchor="middle" font-size="13" letter-spacing="3" fill="#cdbd93" font-style="italic">CELESTIA · MDCCCLXXXVII</text>
+</g>
+
+<g id="hiddenWriting" opacity="0" pointer-events="none">
+  <text x="537" y="366" text-anchor="middle" font-size="17" font-style="italic" letter-spacing="2" fill="#9fe8c0" style="text-shadow:0 0 8px #57d99a">count only what burns gold — outermost first ✦</text>
+  <path d="M462 352q75-14 150 0" stroke="#9fe8c0" stroke-width="1.6" fill="none" opacity=".7"/>
 </g>
 
 <!-- ===== wall clock ===== -->
@@ -256,6 +278,9 @@
   <polygon points="330,720 950,720 862,566 418,566" fill="#5d2438"/>
   <polygon points="368,720 912,720 840,584 440,584" fill="none" stroke="#c9a24f" stroke-width="3" opacity=".75"/>
   <polygon points="430,720 850,720 796,606 484,606" fill="#6d2c44"/>
+  <g fill="none" stroke="#c9a24f" stroke-width="2" opacity=".55">
+    <path d="M640 606l58 34-58 52-58-52z"/><path d="M520 620l34 22-34 34-34-34z"/><path d="M760 620l34 22-34 34-34-34z"/>
+  </g>
   <g fill="#f2d492" opacity=".8">
     <path d="M640 636l5 13 13 5-13 5-5 13-5-13-13-5 13-5z"/>
     <circle cx="540" cy="656" r="3.4"/><circle cx="740" cy="656" r="3.4"/><circle cx="640" cy="700" r="3.4"/>
@@ -270,11 +295,18 @@
   </g>
   <!-- sleeping cat -->
   <g id="cat">
+    <g class="breathe">
     <ellipse cx="770" cy="648" rx="52" ry="24" fill="#1c2438"/>
+    <path d="M748 630q4 14 0 30M772 626q5 16 1 38M796 632q4 13 0 28" stroke="#2c3a5c" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="758" cy="640" rx="30" ry="12" fill="#ffffff" opacity=".05"/>
+    </g>
     <circle cx="726" cy="636" r="19" fill="#1c2438"/>
     <path d="M714 622l-4-14 14 8M734 620l6-13 8 14" fill="#1c2438"/>
-    <path d="M818 650q34 4 30-22" stroke="#1c2438" stroke-width="11" fill="none" stroke-linecap="round"/>
+    <path d="M714 620l-2-8 8 5M737 618l4-8 5 9" fill="#7c4a5e"/>
+    <path class="tail" d="M818 650q34 4 30-22" stroke="#1c2438" stroke-width="11" fill="none" stroke-linecap="round"/>
     <path d="M718 638q5 4 10 0" stroke="#8fa5cc" stroke-width="2.4" fill="none"/>
+    <path d="M706 644l-14 3M707 650l-13 7M744 644l14 3" stroke="#5f7fb8" stroke-width="1.4" opacity=".8"/>
+    <circle cx="726" cy="646" r="2.2" fill="#c97b92"/>
     <text x="706" y="606" font-size="17" fill="#9fb4dd" font-style="italic">z</text>
     <text x="694" y="588" font-size="13" fill="#9fb4dd" font-style="italic">z</text>
   </g>
@@ -371,6 +403,8 @@
   </g>
 </g>
 
+<polygon points="180,560 420,548 620,720 300,720" fill="#cfe0ff" opacity=".06"/>
+<ellipse cx="640" cy="706" rx="430" ry="20" fill="#ffb45e" opacity=".05"/>
 <!-- dust motes + vignette -->
 <g fill="#ffe9b0"><g id="dust"></g></g>
 <rect x="0" y="0" width="1280" height="720" fill="url(#vig)" pointer-events="none"/>
@@ -473,7 +507,8 @@
   <div class="moonmark">You escaped</div>
   <h2>🌅 Into the Dawn</h2>
   <p id="winText">The iron key turns. Cold morning air, birdsong,<br>and one very smug cat watching you go.</p>
-  <p style="margin-top:14px;color:#ffd977;font-size:19px" id="winTime"></p>
+  <div class="stars3" id="winRating">★★★</div>
+  <p style="margin-top:8px;color:#ffd977;font-size:19px" id="winTime"></p>
   <button class="bigbtn" id="againBtn">Play again ↺</button>
 </div></div>
 </div></div>
@@ -501,6 +536,8 @@ let seed=1887; const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return see
       el('rect',{x:x,y:bottom-h,width:w,height:h,rx:2,fill:cols[(rnd()*cols.length)|0]},books);
       el('rect',{x:x+2,y:bottom-h+7,width:w-4,height:3,fill:'#f2d492',opacity:.65},books);
       el('rect',{x:x+2,y:bottom-13,width:w-4,height:3,fill:'#f2d492',opacity:.45},books);
+      if(w>17&&rnd()<.75){const t=el('text',{x:x+w/2+3,y:bottom-h/2,'font-size':8.5,fill:'#f0e6cf',opacity:.8,'text-anchor':'middle',transform:'rotate(-90 '+(x+w/2+3)+' '+(bottom-h/2)+')','letter-spacing':1.5},books);
+        t.textContent=['CELESTIA','ALCHEMY','ORBITS','COMETS','ECLIPSE','ZODIAC','LUNAR','ASTROLABE','NEBULA','SOLSTICE'][(rnd()*10)|0];}
       x+=w+3; if(rnd()<.14)x+=16;}
   });
   const dust=$('#dust');
@@ -555,10 +592,11 @@ const sfx={
 };
 
 /* ---------- state & inventory ---------- */
-const S={started:false,won:false,rug:false,drawer:false,safe:false,code:'',sel:null,inv:[],t0:0,elapsed:0,hints:0,lamp:true};
+const S={started:false,won:false,rug:false,drawer:false,safe:false,shelf:false,code:'',sel:null,inv:[],t0:0,elapsed:0,hints:0,lamp:true};
 const ITEMS={
   brass:{name:'Brass key',icon:'<svg viewBox="0 0 48 48"><circle cx="16" cy="16" r="9" fill="none" stroke="#e6c878" stroke-width="4.5"/><path d="M22 22L40 40M33 33l6-2M37 37l6-2" stroke="#e6c878" stroke-width="4.5" stroke-linecap="round"/></svg>'},
   note:{name:'Torn note',icon:'<svg viewBox="0 0 48 48"><path d="M12 6h20l6 8v28H12z" fill="#f3e5c3"/><path d="M32 6v8h6" fill="#e2cd9c"/><path d="M17 20h16M17 27h16M17 34h10" stroke="#a98d55" stroke-width="2.6"/></svg>'},
+  lens:{name:'Magnifier',icon:'<svg viewBox="0 0 48 48"><circle cx="20" cy="20" r="12" fill="rgba(159,212,255,.28)" stroke="#e6c878" stroke-width="4"/><path d="M29 29L42 42" stroke="#8a6238" stroke-width="6" stroke-linecap="round"/><path d="M14 15a8 8 0 0 1 6-5" stroke="#dff2ff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>'},
   iron:{name:'Iron key',icon:'<svg viewBox="0 0 48 48"><circle cx="15" cy="15" r="9" fill="none" stroke="#c7d2ea" stroke-width="5"/><path d="M21 21L41 41M34 34l7-2M38 38l7-2" stroke="#c7d2ea" stroke-width="5" stroke-linecap="round"/></svg>'}
 };
 function renderInv(){
@@ -595,8 +633,14 @@ const ACT={
       setTimeout(()=>open('#noteVeil'),450);
       msg('The brass key turns with a sigh. Inside the drawer: a <b>torn note</b> in the professor’s hand.');}
     else{sfx.err();msg('The desk drawer is <b>locked</b>. A small brass keyhole winks at you. (Lock 1 of 3)');}},
-  chart(){sfx.click();open('#chartVeil');
-    msg('The <b>Celestia chart</b> — four rings of stars, some gold, some silver. It feels like more than decoration.');},
+  chart(){sfx.click();
+    const lens=S.inv.includes('lens');
+    $('#chartCap').innerHTML=lens
+      ?'Through the <b style="color:#ffd977">magnifier</b>, faint numerals appear: <b style="color:#ffd977">I · II · III · IV</b>, outermost to innermost. Count the gold stars in each ring.'
+      :'Four rings of stars. Some burn <b style="color:#ffd977">gold</b> — the rest are silver. <i>(A magnifier would help.)</i>';
+    open('#chartVeil');
+    msg(lens?'Under the lens, the gold stars flare and ring numerals emerge: <b>I → II → III → IV</b>.'
+            :'The <b>Celestia chart</b> — four rings of stars, some gold, some silver. It feels like more than decoration.');},
   safe(){if(S.safe){msg('The safe stands open and empty. The stars kept their secret well.');return;}
     sfx.click();S.code='';drawCode();$('#safeMsg').textContent='';open('#safeVeil');},
   door(){if(S.won)return;
@@ -604,8 +648,13 @@ const ACT={
     else{sfx.creak();msg('Locked fast. The <b>iron door lock</b> needs a heavy iron key. (Lock 3 of 3)');}},
   scope(){sfx.click();open('#scopeVeil');},
   lamp(){S.lamp=!S.lamp;sfx.click();$('#lampHalo').style.opacity=S.lamp?'1':'.12';
-    msg(S.lamp?'The lamp flares back to life. The room exhales.':'You dim the lamp. Moonlight takes over — and the gold stars on the chart seem to glow brighter.');},
-  shelf(){sfx.click();msg('Astronomy, alchemy, and one suspiciously hollow copy of <i>“Escaping Locked Rooms for Beginners.”</i> Empty, of course.');},
+    $('#hiddenWriting').setAttribute('opacity',S.lamp?'0':'1');
+    if(!S.lamp)sfx.pick();
+    msg(S.lamp?'The lamp flares back to life. The room exhales.'
+              :'You dim the lamp — and <b>phosphorescent writing</b> blooms on the wall beneath the chart: <i>“count only what burns gold.”</i>');},
+  shelf(){if(!S.shelf){S.shelf=true;sfx.pick();give('lens');toast('✦ Found: Magnifier');
+      msg('Between <i>Comets</i> and <i>Eclipse</i> — the professor’s <b>magnifying glass</b>. Tiny gold stars fear it.');return;}
+    sfx.click();msg('Astronomy, alchemy, and one suspiciously hollow copy of <i>“Escaping Locked Rooms for Beginners.”</i> Empty, of course.');},
   clock(){sfx.click();msg('The clock stopped at five past nine — the moment the professor locked you in. It ticks only when it feels like it.');},
   cat(){sfx.purr();msg('Miso the cat opens one eye, judges your escape attempt, and goes back to sleep. <i>Purr.</i>');}
 };
@@ -641,6 +690,8 @@ function win(){S.won=true;sfx.creak();setTimeout(()=>sfx.win(),350);
   $('#doorLightG').setAttribute('opacity','1');$('#doorLock').setAttribute('opacity','0');
   const s=Math.floor(S.elapsed);
   $('#winTime').textContent='Escaped in '+((s/60)|0)+'m '+String(s%60).padStart(2,'0')+'s · '+S.hints+' hint'+(S.hints===1?'':'s')+' used';
+  const stars=(s<=300&&S.hints===0)?3:(s<=600&&S.hints<=2)?2:1;
+  $('#winRating').innerHTML='★'.repeat(stars)+'<span class="dim">'+'★'.repeat(3-stars)+'</span>';
   msg('The iron key turns. <b>Dawn!</b>');
   setTimeout(()=>open('#win'),1150);}
 function restart(){location.href=location.pathname;}
@@ -680,14 +731,15 @@ renderInv();
 (function(){const q=new URLSearchParams(location.search).get('shot');if(!q)return;
   const begin=t=>{S.started=true;S.t0=Date.now()-t*1000;S.elapsed=t;$('#intro').classList.remove('on');};
   if(q==='cover'){open('#intro');S.elapsed=0;}
-  else if(q==='clue'){begin(154);S.rug=true;S.drawer=true;give('brass');give('note');
+  else if(q==='clue'){begin(154);S.rug=true;S.drawer=true;S.shelf=true;give('brass');give('note');give('lens');
     $('#rugKey').setAttribute('opacity','1');$('#drawerOpen').setAttribute('opacity','1');
+    $('#chartCap').innerHTML='Through the <b style="color:#ffd977">magnifier</b>, faint numerals appear: <b style="color:#ffd977">I · II · III · IV</b>, outermost to innermost. Count the gold stars in each ring.';
     open('#chartVeil');msg('Four rings… count only the <b>gold</b> stars, outermost first.');}
-  else if(q==='mid'){begin(227);S.rug=true;S.drawer=true;give('brass');give('note');
+  else if(q==='mid'){begin(227);S.rug=true;S.drawer=true;S.shelf=true;give('brass');give('note');give('lens');
     $('#rugKey').setAttribute('opacity','1');$('#drawerOpen').setAttribute('opacity','1');
     S.code='47';drawCode();open('#safeVeil');
     msg('The wall safe wants four digits. The chart remembers…');}
-  else if(q==='win'){begin(342);S.rug=S.drawer=S.safe=true;give('brass');give('note');give('iron');
+  else if(q==='win'){begin(342);S.rug=S.drawer=S.safe=true;give('brass');give('note');give('lens');give('iron');
     $('#drawerOpen').setAttribute('opacity','1');$('#safeOpen').setAttribute('opacity','1');
     $('#safePadMini').setAttribute('opacity','0');win();}
 })();
